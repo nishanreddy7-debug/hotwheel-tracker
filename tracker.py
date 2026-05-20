@@ -1,6 +1,7 @@
 from playwright.sync_api import sync_playwright
 import requests
 import time
+import traceback
 
 # ==============================
 # TELEGRAM DETAILS
@@ -88,8 +89,8 @@ with sync_playwright() as p:
                 else:
                     print("Out of stock")
 
-            except Exception as e:
-                print(e)
+            except Exception:
+                traceback.print_exc()
 
         print("Waiting 10 seconds...\n")
 
